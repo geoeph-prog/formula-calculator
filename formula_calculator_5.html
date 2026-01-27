@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
+<title>Formula Calculator</title>
+</head>
+<body style="font-family:-apple-system,sans-serif;background:#e0f2fe;padding:16px;margin:0;">
+
+<div style="max-width:600px;margin:0 auto;">
+
+<h1 style="color:#0369a1;font-size:1.4rem;text-align:center;margin:0 0 4px 0;">🍼 Formula Fortification Calculator</h1>
+<p style="color:#64748b;font-size:0.85rem;text-align:center;margin:0 0 16px 0;">Calculate precise fortification recipes</p>
+
+<div style="background:#fff;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+<p style="font-weight:600;font-size:0.75rem;color:#475569;margin:0 0 6px 0;">SELECT FORMULA</p>
+<select id="f1" style="width:100%;padding:12px;border:2px solid #bae6fd;border-radius:10px;font-size:16px;background:#f0f9ff;margin-bottom:12px;">
+<option value="">-- Choose formula --</option>
+<option value="20,8.7,Similac Advance">Similac Advance (20 cal)</option>
+<option value="20,8.7,Similac Pro-Advance">Similac Pro-Advance (20 cal)</option>
+<option value="20,8.7,Similac Sensitive">Similac Sensitive (20 cal)</option>
+<option value="20,8.9,Similac Alimentum">Similac Alimentum (20 cal)</option>
+<option value="22,9.1,Similac NeoSure">Similac NeoSure (22 cal)</option>
+<option value="20,8.8,Enfamil NeuroPro">Enfamil NeuroPro (20 cal)</option>
+<option value="20,8.8,Enfamil Gentlease">Enfamil Gentlease (20 cal)</option>
+<option value="20,9.3,Enfamil AR">Enfamil A.R. (20 cal)</option>
+<option value="20,8.9,Nutramigen">Nutramigen (20 cal)</option>
+<option value="22,9.1,Enfamil EnfaCare">Enfamil EnfaCare (22 cal)</option>
+<option value="20,8.5,Gerber Good Start">Gerber Good Start (20 cal)</option>
+<option value="20,9.0,Gerber Extensive HA">Gerber Extensive HA (20 cal)</option>
+<option value="20,4.7,Neocate Infant">Neocate Infant (20 cal)</option>
+<option value="20,4.7,EleCare">EleCare (20 cal)</option>
+<option value="20,8.7,Store Brand">Store Brand (20 cal)</option>
+</select>
+
+<p style="font-weight:600;font-size:0.75rem;color:#475569;margin:0 0 6px 0;">FINAL VOLUME (OZ)</p>
+<input type="number" id="v1" value="8" style="width:100%;padding:12px;border:2px solid #bae6fd;border-radius:10px;font-size:16px;background:#f0f9ff;margin-bottom:12px;box-sizing:border-box;">
+
+<button id="b1" style="width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:600;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;">
+Calculate Formula Fortification
+</button>
+
+<div id="r1" style="display:none;margin-top:16px;">
+<p style="font-weight:700;color:#0369a1;border-bottom:2px solid #e0f2fe;padding-bottom:8px;margin:0 0 12px 0;">Results: <span id="n1" style="background:#e0f2fe;padding:4px 10px;border-radius:20px;font-size:0.8rem;"></span></p>
+<div id="g1" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-top:12px;">
+<p style="font-weight:700;color:#92400e;font-size:0.8rem;margin:0 0 4px 0;">⚠️ Medical Disclaimer</p>
+<p style="color:#78350f;font-size:0.75rem;margin:0;line-height:1.4;">This calculator is for informational purposes only. Always follow your pediatrician's instructions. Fortification should only be done under medical supervision.</p>
+</div>
+</div>
+
+</div>
+
+<div style="background:#fff;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+
+<h2 style="color:#0369a1;font-size:1.2rem;text-align:center;margin:0 0 12px 0;">🤱 Breastmilk Fortification</h2>
+
+<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px;margin-bottom:12px;">
+<p style="font-size:0.8rem;color:#475569;margin:0;"><strong>Note:</strong> Breastmilk estimated at 20 cal/oz.</p>
+</div>
+
+<p style="font-weight:600;font-size:0.75rem;color:#475569;margin:0 0 6px 0;">SELECT FORTIFIER</p>
+<select id="f2" style="width:100%;padding:12px;border:2px solid #bae6fd;border-radius:10px;font-size:16px;background:#f0f9ff;margin-bottom:12px;">
+<option value="">-- Choose fortifier --</option>
+<option value="0.9,3.5,Similac HMF">Similac Human Milk Fortifier</option>
+<option value="0.71,3.5,Enfamil HMF">Enfamil Human Milk Fortifier</option>
+<option value="9.1,5,Similac NeoSure">Similac NeoSure (22 cal)</option>
+<option value="9.1,5,Enfamil EnfaCare">Enfamil EnfaCare (22 cal)</option>
+<option value="8.7,5,Similac Advance">Similac Advance (20 cal)</option>
+<option value="8.8,5,Enfamil NeuroPro">Enfamil NeuroPro (20 cal)</option>
+<option value="4.7,5,Neocate">Neocate Infant (20 cal)</option>
+<option value="4.7,5,EleCare">EleCare (20 cal)</option>
+</select>
+
+<p style="font-weight:600;font-size:0.75rem;color:#475569;margin:0 0 6px 0;">BREASTMILK VOLUME (OZ)</p>
+<input type="number" id="v2" value="4" style="width:100%;padding:12px;border:2px solid #bae6fd;border-radius:10px;font-size:16px;background:#f0f9ff;margin-bottom:12px;box-sizing:border-box;">
+
+<button id="b2" style="width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:600;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;">
+Calculate Breastmilk Fortification
+</button>
+
+<div id="r2" style="display:none;margin-top:16px;">
+<p style="font-weight:700;color:#0369a1;border-bottom:2px solid #e0f2fe;padding-bottom:8px;margin:0 0 12px 0;">Results: <span id="n2" style="background:#e0f2fe;padding:4px 10px;border-radius:20px;font-size:0.8rem;"></span></p>
+<div id="i2" style="display:flex;justify-content:center;gap:20px;background:#e0f2fe;border-radius:10px;padding:10px;margin-bottom:12px;flex-wrap:wrap;"></div>
+<div id="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-top:12px;">
+<p style="font-weight:700;color:#92400e;font-size:0.8rem;margin:0 0 4px 0;">⚠️ Medical Disclaimer</p>
+<p style="color:#78350f;font-size:0.75rem;margin:0;line-height:1.4;">Breastmilk fortification should ONLY be done under guidance of your pediatrician or dietitian.</p>
+</div>
+</div>
+
+</div>
+
+<p style="text-align:center;color:#64748b;font-size:0.75rem;margin:0;padding-bottom:30px;">Always verify with current product labels.</p>
+
+</div>
+
+<script>
+(function(){
+    function frac(x){
+        var q=Math.round(x*4)/4;
+        if(q===0)return"0";
+        var w=Math.floor(q),f=q-w,s="";
+        if(w>0)s=w.toString();
+        if(f>0){
+            var fs=f===0.25?"1/4":f===0.5?"1/2":f===0.75?"3/4":"";
+            s=w>0?s+" "+fs:fs;
+        }
+        return s;
+    }
+    
+    function card(t,a,b,c){
+        return'<div style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;border-radius:12px;padding:12px;text-align:center;">'+
+        '<p style="font-size:0.7rem;font-weight:700;color:#0284c7;margin:0 0 8px 0;">'+t+' CAL/OZ</p>'+
+        '<div style="display:flex;justify-content:space-between;font-size:0.8rem;border-bottom:1px dashed #bae6fd;padding:4px 0;"><span style="color:#64748b;">'+a[0]+'</span><span style="font-weight:600;">'+a[1]+'</span></div>'+
+        '<div style="display:flex;justify-content:space-between;font-size:0.8rem;border-bottom:1px dashed #bae6fd;padding:4px 0;"><span style="color:#64748b;">'+b[0]+'</span><span style="font-weight:600;">'+b[1]+'</span></div>'+
+        '<div style="display:flex;justify-content:space-between;font-size:0.8rem;padding:4px 0;"><span style="color:#64748b;">'+c[0]+'</span><span style="font-weight:600;">'+c[1]+'</span></div>'+
+        '</div>';
+    }
+    
+    function calc1(){
+        var sel=document.getElementById("f1").value;
+        var vol=parseFloat(document.getElementById("v1").value);
+        if(!sel){alert("Please select a formula.");return;}
+        if(isNaN(vol)||vol<=0){alert("Please enter valid volume.");return;}
+        var p=sel.split(",");
+        var cal=parseFloat(p[0]),scoop=parseFloat(p[1]),name=p[2];
+        document.getElementById("n1").innerText=name;
+        var h="",ts=[22,24,26,28,30];
+        for(var i=0;i<ts.length;i++){
+            var t=ts[i];
+            var sc=(vol*t)/(cal*2);
+            var wt=vol-(sc*0.15);
+            var gr=sc*scoop;
+            var tp=gr/2.7;
+            h+=card(t,["Scoops",frac(sc)],["Teaspoons",frac(tp)+" tsp"],["Water",Math.max(0,wt).toFixed(1)+" oz"]);
+        }
+        document.getElementById("g1").innerHTML=h;
+        document.getElementById("r1").style.display="block";
+    }
+    
+    function calc2(){
+        var sel=document.getElementById("f2").value;
+        var vol=parseFloat(document.getElementById("v2").value);
+        if(!sel){alert("Please select a fortifier.");return;}
+        if(isNaN(vol)||vol<=0){alert("Please enter valid volume.");return;}
+        var p=sel.split(",");
+        var scoop=parseFloat(p[0]),cpg=parseFloat(p[1]),name=p[2];
+        document.getElementById("n2").innerText=name;
+        document.getElementById("i2").innerHTML=
+            '<div style="text-align:center;"><p style="font-size:0.6rem;color:#64748b;margin:0;">BREASTMILK</p><p style="font-size:0.9rem;font-weight:600;color:#0369a1;margin:0;">'+vol+' oz</p></div>'+
+            '<div style="text-align:center;"><p style="font-size:0.6rem;color:#64748b;margin:0;">BASE CAL</p><p style="font-size:0.9rem;font-weight:600;color:#0369a1;margin:0;">'+(vol*20)+'</p></div>';
+        var h="",ts=[22,24,26,28,30];
+        for(var i=0;i<ts.length;i++){
+            var t=ts[i];
+            var addCal=vol*(t-20);
+            var gr=addCal/cpg;
+            var sc=gr/scoop;
+            var tp=gr/2.7;
+            h+=card(t,["Add Scoops",frac(sc)],["Teaspoons",frac(tp)+" tsp"],["Grams",gr.toFixed(1)+" g"]);
+        }
+        document.getElementById("g2").innerHTML=h;
+        document.getElementById("r2").style.display="block";
+    }
+    
+    document.getElementById("b1").onclick=calc1;
+    document.getElementById("b2").onclick=calc2;
+})();
+</script>
+
+</body>
+</html>
