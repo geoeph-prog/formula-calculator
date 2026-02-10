@@ -1,171 +1,798 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
-<title>Formula Calculator</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>Formula Calorie Calculator</title>
+<meta name="description" content="Calculate infant formula and breastmilk fortification for 22, 24, 26, 28, and 30 calories per ounce.">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0369a1">
+
+<!-- iOS Safari: Add to Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Formula Calc">
+
+<!-- Windows / IE Tile -->
+<meta name="msapplication-TileColor" content="#0369a1">
+<meta name="msapplication-navbutton-color" content="#0369a1">
+
+<!-- Favicon (inline SVG) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230369a1'/%3E%3Ctext x='50' y='38' font-size='22' font-weight='bold' text-anchor='middle' fill='white' font-family='sans-serif'%3EFORMULA%3C/text%3E%3Ctext x='50' y='62' font-size='22' font-weight='bold' text-anchor='middle' fill='white' font-family='sans-serif'%3ECALORIE%3C/text%3E%3Ctext x='50' y='86' font-size='22' font-weight='bold' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif'%3ECALC%3C/text%3E%3C/svg%3E">
+
+<style>
+/* ========== RESET ========== */
+*, *:before, *:after {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/* ========== BASE ========== */
+body {
+    margin: 0;
+    padding: 12px 12px 90px 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background: #e7f3ff;
+    color: #1e293b;
+}
+
+/* ========== LAYOUT ========== */
+.wrap {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* ========== HEADER ========== */
+.hdr {
+    text-align: center;
+    padding: 10px 0 14px 0;
+}
+.hdr h1 {
+    font-size: 1.3rem;
+    color: #0369a1;
+    margin: 0 0 2px 0;
+}
+.hdr p {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin: 0;
+}
+
+/* ========== TOP BUTTONS ========== */
+.top-btns {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+.top-btns button {
+    background: #0369a1;
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-transition: background 0.15s;
+    transition: background 0.15s;
+}
+.top-btns button:hover,
+.top-btns button:active {
+    background: #0284c7;
+}
+
+/* ========== CARDS ========== */
+.card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.card h2 {
+    font-size: 1.1rem;
+    color: #0369a1;
+    text-align: center;
+    margin: 0 0 12px 0;
+}
+
+/* ========== FORM ELEMENTS ========== */
+.label {
+    font-weight: 700;
+    font-size: 0.72rem;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 5px 0;
+    display: block;
+}
+.sel, .inp {
+    width: 100%;
+    padding: 11px 12px;
+    border: 2px solid #bfdbfe;
+    border-radius: 10px;
+    font-size: 16px;  /* prevents iOS zoom */
+    background: #f0f7ff;
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+.sel {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23475569' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 34px;
+}
+.sel::-ms-expand { display: none; }  /* IE arrow hide */
+.inp {
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+}
+.sel:focus, .inp:focus {
+    outline: none;
+    border-color: #0369a1;
+}
+
+/* ========== CALCULATE BUTTON ========== */
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    background: #0369a1;
+    -webkit-transition: background 0.15s;
+    transition: background 0.15s;
+}
+.btn:hover, .btn:active {
+    background: #0284c7;
+}
+
+/* ========== RESULTS ========== */
+.results {
+    display: none;
+    margin-top: 14px;
+}
+.results.show {
+    display: block;
+}
+.results-hdr {
+    font-weight: 700;
+    color: #0369a1;
+    font-size: 0.95rem;
+    border-bottom: 2px solid #e7f3ff;
+    padding-bottom: 6px;
+    margin: 0 0 10px 0;
+}
+.results-hdr .tag {
+    background: #e0f2fe;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ========== RESULTS GRID (flexbox for IE compat) ========== */
+.grid {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: -5px;
+}
+.grid .col {
+    width: 50%;
+    padding: 5px;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 50%;
+    flex: 0 0 50%;
+}
+
+/* ========== RESULT CARD ========== */
+.rcard {
+    background: #f0f7ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    height: 100%;
+}
+.rcard .cal {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #0284c7;
+    margin: 0 0 6px 0;
+    letter-spacing: 0.5px;
+}
+.rcard .row {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding: 3px 0;
+    border-bottom: 1px dashed #d4e4f7;
+}
+.rcard .row:last-child {
+    border-bottom: none;
+}
+.rcard .row .lbl { color: #64748b; }
+.rcard .row .val { font-weight: 700; color: #1e293b; }
+
+/* ========== BREASTMILK INFO BAR ========== */
+.bm-info {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    gap: 24px;
+    background: #e0f2fe;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 10px;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+.bm-info div { text-align: center; }
+.bm-info .bm-lbl { font-size: 0.62rem; color: #64748b; margin: 0; }
+.bm-info .bm-val { font-size: 0.88rem; font-weight: 700; color: #0369a1; margin: 0; }
+
+/* ========== NOTE / WARNING ========== */
+.note {
+    background: #f0f7ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+}
+.note p { font-size: 0.78rem; color: #475569; margin: 0; }
+
+.warn {
+    background: #fef9e7;
+    border: 1px solid #f0c040;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 12px;
+}
+.warn p { margin: 0; font-size: 0.73rem; line-height: 1.4; }
+.warn .wt { font-weight: 700; color: #92400e; margin-bottom: 3px; }
+.warn .wb { color: #78350f; }
+
+/* ========== INSTALL HINT ========== */
+.install-hint {
+    display: none;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    font-size: 0.82rem;
+    color: #475569;
+}
+.install-hint .close-hint {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    cursor: pointer;
+    margin-left: 8px;
+}
+.install-hint .install-go {
+    background: #0369a1;
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+/* ========== FOOTER ========== */
+.ftr {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    padding: 12px 0 20px 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 360px) {
+    .grid .col {
+        width: 100%;
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+    }
+}
+
+/* ========== PRINT ========== */
+@media print {
+    body { background: #fff; padding: 0; }
+    .top-btns, .install-hint { display: none !important; }
+    .results { display: block !important; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
 </head>
-<body style="font-family:-apple-system,sans-serif;background:#e0f2fe;padding:16px;margin:0;">
+<body>
 
-<div style="max-width:600px;margin:0 auto;">
+<div class="wrap">
 
-<h1 style="color:#0369a1;font-size:1.4rem;text-align:center;margin:0 0 4px 0;">🍼 Formula Fortification Calculator</h1>
-<p style="color:#64748b;font-size:0.85rem;text-align:center;margin:0 0 16px 0;">Calculate precise fortification recipes</p>
-
-<div style="background:#fff;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
-
-<p style="font-weight:600;font-size:0.75rem;color:#475569;margin:0 0 6px 0;">SELECT FORMULA</p>
-<select id="f1" style="width:100%;padding:12px;border:2px solid #bae6fd;border-radius:10px;font-size:16px;background:#f0f9ff;margin-bottom:12px;">
-<option value="">-- Choose formula --</option>
-<option value="20,8.7,Similac Advance">Similac Advance (20 cal)</option>
-<option value="20,8.7,Similac Pro-Advance">Similac Pro-Advance (20 cal)</option>
-<option value="20,8.7,Similac Sensitive">Similac Sensitive (20 cal)</option>
-<option value="20,8.9,Similac Alimentum">Similac Alimentum (20 cal)</option>
-<option value="22,9.1,Similac NeoSure">Similac NeoSure (22 cal)</option>
-<option value="20,8.8,Enfamil NeuroPro">Enfamil NeuroPro (20 cal)</option>
-<option value="20,8.8,Enfamil Gentlease">Enfamil Gentlease (20 cal)</option>
-<option value="20,9.3,Enfamil AR">Enfamil A.R. (20 cal)</option>
-<option value="20,8.9,Nutramigen">Nutramigen (20 cal)</option>
-<option value="22,9.1,Enfamil EnfaCare">Enfamil EnfaCare (22 cal)</option>
-<option value="20,8.5,Gerber Good Start">Gerber Good Start (20 cal)</option>
-<option value="20,9.0,Gerber Extensive HA">Gerber Extensive HA (20 cal)</option>
-<option value="20,4.7,Neocate Infant">Neocate Infant (20 cal)</option>
-<option value="20,4.7,EleCare">EleCare (20 cal)</option>
-<option value="20,8.7,Store Brand">Store Brand (20 cal)</option>
-</select>
-
-<p style="font-weight:600;font-size:0.75rem;color:#475569;margin:0 0 6px 0;">FINAL VOLUME (OZ)</p>
-<input type="number" id="v1" value="8" style="width:100%;padding:12px;border:2px solid #bae6fd;border-radius:10px;font-size:16px;background:#f0f9ff;margin-bottom:12px;box-sizing:border-box;">
-
-<button id="b1" style="width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:600;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;">
-Calculate Formula Fortification
-</button>
-
-<div id="r1" style="display:none;margin-top:16px;">
-<p style="font-weight:700;color:#0369a1;border-bottom:2px solid #e0f2fe;padding-bottom:8px;margin:0 0 12px 0;">Results: <span id="n1" style="background:#e0f2fe;padding:4px 10px;border-radius:20px;font-size:0.8rem;"></span></p>
-<div id="g1" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
-<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-top:12px;">
-<p style="font-weight:700;color:#92400e;font-size:0.8rem;margin:0 0 4px 0;">⚠️ Medical Disclaimer</p>
-<p style="color:#78350f;font-size:0.75rem;margin:0;line-height:1.4;">This calculator is for informational purposes only. Always follow your pediatrician's instructions. Fortification should only be done under medical supervision.</p>
-</div>
+<!-- ============ HEADER ============ -->
+<div class="hdr">
+    <h1>&#127868; Formula Calorie Calculator</h1>
+    <p>Formula &amp; breastmilk fortification</p>
 </div>
 
+<!-- ============ SHARE / SAVE BUTTONS ============ -->
+<div class="top-btns">
+    <button type="button" id="shareBtn" onclick="shareApp()">&#128228; Share</button>
+    <button type="button" id="saveHintBtn" onclick="showSaveHelp()">&#128278; Save to Phone</button>
 </div>
 
-<div style="background:#fff;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+<!-- ============ INSTALL / SAVE HINT ============ -->
+<div class="install-hint" id="installHint"></div>
 
-<h2 style="color:#0369a1;font-size:1.2rem;text-align:center;margin:0 0 12px 0;">🤱 Breastmilk Fortification</h2>
+<!-- ============================================================
+     FORMULA FORTIFICATION CALCULATOR
+     ============================================================ -->
+<div class="card">
+    <h2>&#127868; Formula Fortification</h2>
 
-<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px;margin-bottom:12px;">
-<p style="font-size:0.8rem;color:#475569;margin:0;"><strong>Note:</strong> Breastmilk estimated at 20 cal/oz.</p>
+    <span class="label">Select Formula</span>
+    <select id="f1" class="sel">
+        <option value="">-- Choose a formula --</option>
+        <optgroup label="Similac (Abbott)">
+            <option value="20|8.7|Similac Advance">Similac Advance (20 cal/oz)</option>
+            <option value="20|8.7|Similac Pro-Advance">Similac Pro-Advance (20 cal/oz)</option>
+            <option value="20|8.7|Similac Pro-Total Comfort">Similac Pro-Total Comfort (20 cal/oz)</option>
+            <option value="20|8.7|Similac Sensitive">Similac Sensitive (20 cal/oz)</option>
+            <option value="20|8.7|Similac Soy Isomil">Similac Soy Isomil (20 cal/oz)</option>
+            <option value="20|8.9|Similac Alimentum">Similac Alimentum (20 cal/oz)</option>
+            <option value="22|9.1|Similac NeoSure">Similac NeoSure (22 cal/oz)</option>
+        </optgroup>
+        <optgroup label="Enfamil (Mead Johnson)">
+            <option value="20|8.8|Enfamil NeuroPro">Enfamil NeuroPro (20 cal/oz)</option>
+            <option value="20|8.8|Enfamil Gentlease">Enfamil Gentlease (20 cal/oz)</option>
+            <option value="20|8.8|Enfamil Reguline">Enfamil Reguline (20 cal/oz)</option>
+            <option value="20|9.3|Enfamil A.R.">Enfamil A.R. (20 cal/oz)</option>
+            <option value="20|8.9|Nutramigen">Nutramigen (20 cal/oz)</option>
+            <option value="20|8.8|Enfamil ProSobee">Enfamil ProSobee (20 cal/oz)</option>
+            <option value="22|9.1|Enfamil EnfaCare">Enfamil EnfaCare (22 cal/oz)</option>
+        </optgroup>
+        <optgroup label="Gerber (Nestle)">
+            <option value="20|8.5|Gerber Good Start">Gerber Good Start (20 cal/oz)</option>
+            <option value="20|8.5|Gerber Good Start SoothePro">Gerber Good Start SoothePro (20 cal/oz)</option>
+            <option value="20|9.0|Gerber Extensive HA">Gerber Extensive HA (20 cal/oz)</option>
+            <option value="20|8.5|Gerber Good Start Soy">Gerber Good Start Soy (20 cal/oz)</option>
+        </optgroup>
+        <optgroup label="Specialty / Amino Acid-Based">
+            <option value="20|4.7|EleCare">EleCare (20 cal/oz)</option>
+            <option value="20|4.7|Neocate Infant">Neocate Infant (20 cal/oz)</option>
+            <option value="20|5.0|PurAmino">PurAmino (20 cal/oz)</option>
+        </optgroup>
+        <optgroup label="Store Brand / Generic">
+            <option value="20|8.7|Store Brand">Store Brand / Generic (20 cal/oz)</option>
+        </optgroup>
+    </select>
+
+    <span class="label">Desired Final Volume (oz)</span>
+    <input type="number" id="v1" class="inp" value="8" min="0.5" max="64" step="0.5" inputmode="decimal">
+
+    <button class="btn" id="b1" type="button">Calculate Formula Fortification</button>
+
+    <div class="results" id="r1">
+        <p class="results-hdr">Results: <span class="tag" id="n1"></span></p>
+        <div class="grid" id="g1"></div>
+        <div class="warn">
+            <p class="wt">&#9888;&#65039; Medical Disclaimer</p>
+            <p class="wb">For informational purposes only. Always follow your pediatrician or dietitian's instructions. Formula concentration should only be changed under medical supervision.</p>
+        </div>
+    </div>
 </div>
 
-<p style="font-weight:600;font-size:0.75rem;color:#475569;margin:0 0 6px 0;">SELECT FORTIFIER</p>
-<select id="f2" style="width:100%;padding:12px;border:2px solid #bae6fd;border-radius:10px;font-size:16px;background:#f0f9ff;margin-bottom:12px;">
-<option value="">-- Choose fortifier --</option>
-<option value="0.9,3.5,Similac HMF">Similac Human Milk Fortifier</option>
-<option value="0.71,3.5,Enfamil HMF">Enfamil Human Milk Fortifier</option>
-<option value="9.1,5,Similac NeoSure">Similac NeoSure (22 cal)</option>
-<option value="9.1,5,Enfamil EnfaCare">Enfamil EnfaCare (22 cal)</option>
-<option value="8.7,5,Similac Advance">Similac Advance (20 cal)</option>
-<option value="8.8,5,Enfamil NeuroPro">Enfamil NeuroPro (20 cal)</option>
-<option value="4.7,5,Neocate">Neocate Infant (20 cal)</option>
-<option value="4.7,5,EleCare">EleCare (20 cal)</option>
-</select>
+<!-- ============================================================
+     BREASTMILK FORTIFICATION CALCULATOR
+     ============================================================ -->
+<div class="card">
+    <h2>&#129329; Breastmilk Fortification</h2>
 
-<p style="font-weight:600;font-size:0.75rem;color:#475569;margin:0 0 6px 0;">BREASTMILK VOLUME (OZ)</p>
-<input type="number" id="v2" value="4" style="width:100%;padding:12px;border:2px solid #bae6fd;border-radius:10px;font-size:16px;background:#f0f9ff;margin-bottom:12px;box-sizing:border-box;">
+    <div class="note">
+        <p><strong>Note:</strong> Breastmilk is estimated at 20 cal/oz. Actual caloric content varies.</p>
+    </div>
 
-<button id="b2" style="width:100%;padding:14px;border:none;border-radius:10px;font-size:16px;font-weight:600;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;">
-Calculate Breastmilk Fortification
-</button>
+    <span class="label">Select Fortifier</span>
+    <select id="f2" class="sel">
+        <option value="">-- Choose a fortifier --</option>
+        <optgroup label="Human Milk Fortifiers (HMF)">
+            <option value="0.9|3.5|Similac HMF">Similac Human Milk Fortifier</option>
+            <option value="0.71|3.5|Enfamil HMF">Enfamil Human Milk Fortifier</option>
+        </optgroup>
+        <optgroup label="Powder Formula (as fortifier)">
+            <option value="9.1|5|Similac NeoSure">Similac NeoSure (22 cal/oz)</option>
+            <option value="9.1|5|Enfamil EnfaCare">Enfamil EnfaCare (22 cal/oz)</option>
+            <option value="8.7|5|Similac Advance">Similac Advance (20 cal/oz)</option>
+            <option value="8.8|5|Enfamil NeuroPro">Enfamil NeuroPro (20 cal/oz)</option>
+            <option value="8.5|5|Gerber Good Start">Gerber Good Start (20 cal/oz)</option>
+            <option value="4.7|5|EleCare">EleCare (20 cal/oz)</option>
+            <option value="4.7|5|Neocate Infant">Neocate Infant (20 cal/oz)</option>
+        </optgroup>
+    </select>
 
-<div id="r2" style="display:none;margin-top:16px;">
-<p style="font-weight:700;color:#0369a1;border-bottom:2px solid #e0f2fe;padding-bottom:8px;margin:0 0 12px 0;">Results: <span id="n2" style="background:#e0f2fe;padding:4px 10px;border-radius:20px;font-size:0.8rem;"></span></p>
-<div id="i2" style="display:flex;justify-content:center;gap:20px;background:#e0f2fe;border-radius:10px;padding:10px;margin-bottom:12px;flex-wrap:wrap;"></div>
-<div id="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
-<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-top:12px;">
-<p style="font-weight:700;color:#92400e;font-size:0.8rem;margin:0 0 4px 0;">⚠️ Medical Disclaimer</p>
-<p style="color:#78350f;font-size:0.75rem;margin:0;line-height:1.4;">Breastmilk fortification should ONLY be done under guidance of your pediatrician or dietitian.</p>
+    <span class="label">Breastmilk Volume (oz)</span>
+    <input type="number" id="v2" class="inp" value="4" min="0.5" max="64" step="0.5" inputmode="decimal">
+
+    <button class="btn" id="b2" type="button">Calculate Breastmilk Fortification</button>
+
+    <div class="results" id="r2">
+        <p class="results-hdr">Results: <span class="tag" id="n2"></span></p>
+        <div class="bm-info" id="i2"></div>
+        <div class="grid" id="g2"></div>
+        <div class="warn">
+            <p class="wt">&#9888;&#65039; Medical Disclaimer</p>
+            <p class="wb">Breastmilk fortification should ONLY be done under guidance of your pediatrician or dietitian.</p>
+        </div>
+    </div>
 </div>
-</div>
 
-</div>
+<!-- ============ FOOTER ============ -->
+<p class="ftr">Always verify with current product labels.<br>Save to your home screen for offline access.</p>
 
-<p style="text-align:center;color:#64748b;font-size:0.75rem;margin:0;padding-bottom:30px;">Always verify with current product labels.</p>
-
-</div>
+</div><!-- end .wrap -->
 
 <script>
-(function(){
-    function frac(x){
-        var q=Math.round(x*4)/4;
-        if(q===0)return"0";
-        var w=Math.floor(q),f=q-w,s="";
-        if(w>0)s=w.toString();
-        if(f>0){
-            var fs=f===0.25?"1/4":f===0.5?"1/2":f===0.75?"3/4":"";
-            s=w>0?s+" "+fs:fs;
+/* =============================================================
+   Formula & Breastmilk Calorie Calculator
+   Compatible with: IE11+, Safari, Chrome, Firefox, Edge
+   No ES6+ features used (var only, no arrow functions, etc.)
+   ============================================================= */
+(function() {
+    "use strict";
+
+    /* ---------- Fraction display helper ---------- */
+    function frac(x) {
+        var q = Math.round(x * 4) / 4;
+        if (q <= 0) return "0";
+        var w = Math.floor(q);
+        var f = q - w;
+        var s = "";
+        if (w > 0) s = String(w);
+        if (f > 0.01) {
+            var fs = "";
+            if (Math.abs(f - 0.25) < 0.01) fs = "\u00BC";       /* 1/4 */
+            else if (Math.abs(f - 0.5) < 0.01) fs = "\u00BD";   /* 1/2 */
+            else if (Math.abs(f - 0.75) < 0.01) fs = "\u00BE";  /* 3/4 */
+            s = w > 0 ? s + " " + fs : fs;
         }
-        return s;
+        return s || "0";
     }
-    
-    function card(t,a,b,c){
-        return'<div style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;border-radius:12px;padding:12px;text-align:center;">'+
-        '<p style="font-size:0.7rem;font-weight:700;color:#0284c7;margin:0 0 8px 0;">'+t+' CAL/OZ</p>'+
-        '<div style="display:flex;justify-content:space-between;font-size:0.8rem;border-bottom:1px dashed #bae6fd;padding:4px 0;"><span style="color:#64748b;">'+a[0]+'</span><span style="font-weight:600;">'+a[1]+'</span></div>'+
-        '<div style="display:flex;justify-content:space-between;font-size:0.8rem;border-bottom:1px dashed #bae6fd;padding:4px 0;"><span style="color:#64748b;">'+b[0]+'</span><span style="font-weight:600;">'+b[1]+'</span></div>'+
-        '<div style="display:flex;justify-content:space-between;font-size:0.8rem;padding:4px 0;"><span style="color:#64748b;">'+c[0]+'</span><span style="font-weight:600;">'+c[1]+'</span></div>'+
-        '</div>';
-    }
-    
-    function calc1(){
-        var sel=document.getElementById("f1").value;
-        var vol=parseFloat(document.getElementById("v1").value);
-        if(!sel){alert("Please select a formula.");return;}
-        if(isNaN(vol)||vol<=0){alert("Please enter valid volume.");return;}
-        var p=sel.split(",");
-        var cal=parseFloat(p[0]),scoop=parseFloat(p[1]),name=p[2];
-        document.getElementById("n1").innerText=name;
-        var h="",ts=[22,24,26,28,30];
-        for(var i=0;i<ts.length;i++){
-            var t=ts[i];
-            var sc=(vol*t)/(cal*2);
-            var wt=vol-(sc*0.15);
-            var gr=sc*scoop;
-            var tp=gr/2.7;
-            h+=card(t,["Scoops",frac(sc)],["Teaspoons",frac(tp)+" tsp"],["Water",Math.max(0,wt).toFixed(1)+" oz"]);
+
+    /* ---------- Build one result card ---------- */
+    function makeCard(target, rows) {
+        var h = '<div class="rcard">';
+        h += '<p class="cal">' + target + ' CAL/OZ</p>';
+        for (var i = 0; i < rows.length; i++) {
+            h += '<div class="row">';
+            h += '<span class="lbl">' + rows[i][0] + '</span>';
+            h += '<span class="val">' + rows[i][1] + '</span>';
+            h += '</div>';
         }
-        document.getElementById("g1").innerHTML=h;
-        document.getElementById("r1").style.display="block";
+        h += '</div>';
+        return '<div class="col">' + h + '</div>';
     }
-    
-    function calc2(){
-        var sel=document.getElementById("f2").value;
-        var vol=parseFloat(document.getElementById("v2").value);
-        if(!sel){alert("Please select a fortifier.");return;}
-        if(isNaN(vol)||vol<=0){alert("Please enter valid volume.");return;}
-        var p=sel.split(",");
-        var scoop=parseFloat(p[0]),cpg=parseFloat(p[1]),name=p[2];
-        document.getElementById("n2").innerText=name;
-        document.getElementById("i2").innerHTML=
-            '<div style="text-align:center;"><p style="font-size:0.6rem;color:#64748b;margin:0;">BREASTMILK</p><p style="font-size:0.9rem;font-weight:600;color:#0369a1;margin:0;">'+vol+' oz</p></div>'+
-            '<div style="text-align:center;"><p style="font-size:0.6rem;color:#64748b;margin:0;">BASE CAL</p><p style="font-size:0.9rem;font-weight:600;color:#0369a1;margin:0;">'+(vol*20)+'</p></div>';
-        var h="",ts=[22,24,26,28,30];
-        for(var i=0;i<ts.length;i++){
-            var t=ts[i];
-            var addCal=vol*(t-20);
-            var gr=addCal/cpg;
-            var sc=gr/scoop;
-            var tp=gr/2.7;
-            h+=card(t,["Add Scoops",frac(sc)],["Teaspoons",frac(tp)+" tsp"],["Grams",gr.toFixed(1)+" g"]);
+
+    /* ---------- Formula Fortification ---------- */
+    function calcFormula() {
+        var sel = document.getElementById("f1").value;
+        var vol = parseFloat(document.getElementById("v1").value);
+        if (!sel) { alert("Please select a formula."); return; }
+        if (isNaN(vol) || vol <= 0) { alert("Please enter a valid volume."); return; }
+
+        var p = sel.split("|");
+        var baseCal = parseFloat(p[0]);
+        var scoopG = parseFloat(p[1]);
+        var name = p[2];
+
+        document.getElementById("n1").innerText = name;
+
+        var targets = [22, 24, 26, 28, 30];
+        var html = "";
+
+        for (var i = 0; i < targets.length; i++) {
+            var t = targets[i];
+            /*
+             * Each scoop makes 2 oz at base calorie level.
+             * Calories per scoop = baseCal * 2.
+             * Scoops needed = (desired_vol * target_cal) / (baseCal * 2).
+             * Powder displaces ~0.15 oz per scoop.
+             * Water needed = desired_vol - (scoops * 0.15).
+             */
+            var scoops = (vol * t) / (baseCal * 2);
+            var water = vol - (scoops * 0.15);
+            if (water < 0) water = 0;
+            var grams = scoops * scoopG;
+            var tsp = grams / 2.7;
+
+            html += makeCard(t, [
+                ["Scoops", frac(scoops)],
+                ["Teaspoons", frac(tsp) + " tsp"],
+                ["Powder", grams.toFixed(1) + " g"],
+                ["Water", water.toFixed(1) + " oz"]
+            ]);
         }
-        document.getElementById("g2").innerHTML=h;
-        document.getElementById("r2").style.display="block";
+
+        document.getElementById("g1").innerHTML = html;
+        var el = document.getElementById("r1");
+        el.className = "results show";
+        scrollTo(el);
     }
-    
-    document.getElementById("b1").onclick=calc1;
-    document.getElementById("b2").onclick=calc2;
+
+    /* ---------- Breastmilk Fortification ---------- */
+    function calcBreastmilk() {
+        var sel = document.getElementById("f2").value;
+        var vol = parseFloat(document.getElementById("v2").value);
+        if (!sel) { alert("Please select a fortifier."); return; }
+        if (isNaN(vol) || vol <= 0) { alert("Please enter a valid volume."); return; }
+
+        var p = sel.split("|");
+        var scoopG = parseFloat(p[0]);
+        var calPerG = parseFloat(p[1]);
+        var name = p[2];
+
+        document.getElementById("n2").innerText = name;
+        document.getElementById("i2").innerHTML =
+            '<div><p class="bm-lbl">BREASTMILK</p><p class="bm-val">' + vol + ' oz</p></div>' +
+            '<div><p class="bm-lbl">BASE CALORIES</p><p class="bm-val">' + (vol * 20) + ' cal</p></div>';
+
+        var targets = [22, 24, 26, 28, 30];
+        var html = "";
+
+        for (var i = 0; i < targets.length; i++) {
+            var t = targets[i];
+            /*
+             * Additional calories needed = volume * (target - 20).
+             * Grams of fortifier = additional_cal / cal_per_gram.
+             * Scoops = grams / scoop_weight.
+             */
+            var addCal = vol * (t - 20);
+            var grams = addCal / calPerG;
+            var scoops = grams / scoopG;
+            var tsp = grams / 2.7;
+
+            html += makeCard(t, [
+                ["Add (scoops)", frac(scoops)],
+                ["Teaspoons", frac(tsp) + " tsp"],
+                ["Grams", grams.toFixed(1) + " g"]
+            ]);
+        }
+
+        document.getElementById("g2").innerHTML = html;
+        var el = document.getElementById("r2");
+        el.className = "results show";
+        scrollTo(el);
+    }
+
+    /* ---------- Smooth scroll helper ---------- */
+    function scrollTo(el) {
+        try {
+            /* setTimeout so DOM updates first */
+            setTimeout(function() {
+                if (el.scrollIntoView) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }, 100);
+        } catch (e) { /* IE may not support smooth scroll - ignore */ }
+    }
+
+    /* ---------- Wire up buttons ---------- */
+    document.getElementById("b1").onclick = calcFormula;
+    document.getElementById("b2").onclick = calcBreastmilk;
+
+    /* ---------- Enter key support ---------- */
+    document.getElementById("v1").onkeydown = function(e) {
+        if ((e.keyCode || e.which) === 13) calcFormula();
+    };
+    document.getElementById("v2").onkeydown = function(e) {
+        if ((e.keyCode || e.which) === 13) calcBreastmilk();
+    };
+
+    /* ---------- Auto-recalculate when selections change ---------- */
+    document.getElementById("f1").onchange = function() {
+        if (document.getElementById("r1").className.indexOf("show") > -1) calcFormula();
+    };
+    document.getElementById("f2").onchange = function() {
+        if (document.getElementById("r2").className.indexOf("show") > -1) calcBreastmilk();
+    };
+
+})();
+
+
+/* ============ SHARE FUNCTIONALITY ============ */
+function shareApp() {
+    var url = window.location.href;
+    var title = "Formula Calorie Calculator";
+    var text = "Calculate formula & breastmilk fortification for 22-30 cal/oz.";
+
+    /* 1. Try Web Share API (works on mobile Safari, Chrome, etc.) */
+    if (typeof navigator !== "undefined" && navigator.share) {
+        navigator.share({ title: title, text: text, url: url })["catch"](function() {});
+        return;
+    }
+
+    /* 2. Try Clipboard API */
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+            alert("Link copied to clipboard! Paste it in a text or message to share.");
+        })["catch"](function() {
+            fallbackCopy(url);
+        });
+        return;
+    }
+
+    /* 3. Fallback for IE and older browsers */
+    fallbackCopy(url);
+}
+
+function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+        var ok = document.execCommand("copy");
+        if (ok) {
+            alert("Link copied to clipboard! Paste it in a text or message to share.");
+        } else {
+            prompt("Copy this link to share:", text);
+        }
+    } catch (e) {
+        prompt("Copy this link to share:", text);
+    }
+    document.body.removeChild(ta);
+}
+
+
+/* ============ SAVE TO PHONE HELP ============ */
+function showSaveHelp() {
+    var hint = document.getElementById("installHint");
+    var ua = (navigator.userAgent || "").toLowerCase();
+    var msg = "";
+
+    if (/iphone|ipad|ipod/.test(ua)) {
+        /* iOS Safari */
+        msg = '<strong>Save to Home Screen:</strong><br>Tap the <strong>Share</strong> button (box with arrow) at the bottom of Safari, then tap <strong>"Add to Home Screen"</strong>.';
+    } else if (/android/.test(ua)) {
+        /* Android Chrome */
+        msg = '<strong>Save to Home Screen:</strong><br>Tap the <strong>three-dot menu</strong> in Chrome, then tap <strong>"Add to Home Screen"</strong> or <strong>"Install App"</strong>.';
+    } else if (/firefox/.test(ua)) {
+        msg = '<strong>Save as Bookmark:</strong><br>Press <strong>Ctrl+D</strong> (or tap the menu and "Add to Home Screen" on mobile Firefox).';
+    } else if (/trident|msie|edge/.test(ua)) {
+        msg = '<strong>Save as Favorite:</strong><br>Press <strong>Ctrl+D</strong> to add this page to your Favorites for quick access.';
+    } else {
+        msg = '<strong>Save for Quick Access:</strong><br>Press <strong>Ctrl+D</strong> to bookmark this page, or use your browser menu to add it to your home screen.';
+    }
+
+    msg += ' <button class="close-hint" onclick="closeHint()">Dismiss</button>';
+    hint.innerHTML = msg;
+    hint.style.display = "block";
+}
+
+function closeHint() {
+    document.getElementById("installHint").style.display = "none";
+}
+
+
+/* ============ PWA INSTALL PROMPT (Chrome/Edge) ============ */
+var deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", function(e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    /* Show native install button in the hint area */
+    var hint = document.getElementById("installHint");
+    hint.innerHTML = '<strong>Install this app</strong> for quick access! <button class="install-go" onclick="doInstall()">Install</button> <button class="close-hint" onclick="closeHint()">Not now</button>';
+    hint.style.display = "block";
+});
+
+function doInstall() {
+    if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function() {
+            deferredInstallPrompt = null;
+            closeHint();
+        });
+    }
+}
+
+
+/* ============ SERVICE WORKER REGISTRATION ============ */
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("sw.js")["catch"](function() {
+            /* Service worker unavailable - app still works, just no offline */
+        });
+    });
+}
+
+
+/* ============ GENERATE APPLE TOUCH ICON (canvas) ============ */
+(function() {
+    try {
+        var c = document.createElement("canvas");
+        c.width = 180;
+        c.height = 180;
+        var ctx = c.getContext("2d");
+        if (!ctx) return;
+
+        /* Rounded rect background */
+        var r = 36;
+        ctx.fillStyle = "#0369a1";
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(180 - r, 0);
+        ctx.quadraticCurveTo(180, 0, 180, r);
+        ctx.lineTo(180, 180 - r);
+        ctx.quadraticCurveTo(180, 180, 180 - r, 180);
+        ctx.lineTo(r, 180);
+        ctx.quadraticCurveTo(0, 180, 0, 180 - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        /* Icon text */
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.font = "bold 30px -apple-system, sans-serif";
+        ctx.fillText("FORMULA", 90, 65);
+        ctx.font = "bold 24px -apple-system, sans-serif";
+        ctx.fillText("CALORIE", 90, 100);
+        ctx.fillStyle = "#7dd3fc";
+        ctx.font = "bold 30px -apple-system, sans-serif";
+        ctx.fillText("CALC", 90, 135);
+
+        /* Set as apple-touch-icon */
+        var url = c.toDataURL("image/png");
+        var link = document.createElement("link");
+        link.setAttribute("rel", "apple-touch-icon");
+        link.setAttribute("href", url);
+        document.head.appendChild(link);
+    } catch (e) { /* canvas not supported in very old browsers - ignore */ }
 })();
 </script>
 
